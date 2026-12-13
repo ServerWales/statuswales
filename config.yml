@@ -32,8 +32,10 @@ params:
       category: Web Application Servers
     - name: minecraft-ns.game.server.wales
       category: Game Servers
+      closed: true
     - name: enshrouded.game.server.wales
       category: Game Servers
+      closed: true
     - name: ycwmwl.cymru
       category: Nextcloud
     - name: git.server.wales
