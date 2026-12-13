@@ -55,6 +55,7 @@ params:
   disableIncidentHistory: false
   disableDarkMode: false
   useLogo: false
+  enableUptimeHistogram: true
   description: Current status of our services. Incidents and maintenance are posted here.
   disableComplexCalculations: false
   incidentPostsPerPage: 10
