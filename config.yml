@@ -7,28 +7,33 @@ enableGitInfo: true
 
 params:
   categories:
-    - name: Proxy
-    - name: Web
+    - name: Web Proxies
+    - name: Web Application Servers
+    - name: Game Servers
     - name: Nextcloud
     - name: Services
 
   systems:
     - name: w-n-edge01
-      category: Proxy
+      category: Web Proxies
     - name: w-n-app01
-      category: Web
+      category: Web Application Servers
     - name: w-n-app02
-      category: Web
+      category: Web Application Servers
     - name: w-n-app03
-      category: Web
+      category: Web Application Servers
     - name: w-n-app04
-      category: Web
+      category: Web Application Servers
     - name: w-n-app05
-      category: Web
+      category: Web Application Servers
     - name: w-n-app06
-      category: Web
+      category: Web Application Servers
     - name: w-n-app07
-      category: Web
+      category: Web Application Servers
+    - name: minecraft-ns.game.server.wales
+      category: Game Servers
+    - name: enshrouded.game.server.wales
+      category: Game Servers
     - name: ycwmwl.cymru
       category: Nextcloud
     - name: git.server.wales
