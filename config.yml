@@ -9,15 +9,13 @@ params:
   categories:
     - name: Core Services
     - name: Nextcloud
-    - name: Edge Servers
+    - name: Web Edge Servers
     - name: Web Application Servers
-      closed: true
     - name: Game Servers
-      closed: true
 
   systems:
     - name: w-n-edge01
-      category: Edge Servers
+      category: Web Edge Servers
     - name: w-n-app01
       category: Web Application Servers
     - name: w-n-app02
