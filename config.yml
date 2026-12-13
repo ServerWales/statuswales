@@ -7,12 +7,12 @@ enableGitInfo: true
 
 params:
   categories:
+    - name: Core Services
     - name: Web Proxies
     - name: Web Application Servers
+    - name: Nextcloud
     - name: Game Servers
       closed: true
-    - name: Nextcloud
-    - name: Services
 
   systems:
     - name: w-n-edge01
@@ -38,11 +38,11 @@ params:
     - name: ycwmwl.cymru
       category: Nextcloud
     - name: git.server.wales
-      category: Services
+      category: Core Services
     - name: mx.posthut.uk
-      category: Services
+      category: Core Services
     - name: dns.server.wales
-      category: Services
+      category: Core Services
 
   dateFormat: January 2, 2006 at 3:04 PM UTC
   shortDateFormat: 15:04 UTC — Jan 2
