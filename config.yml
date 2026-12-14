@@ -42,6 +42,8 @@ params:
       category: Core Services
     - name: dns.server.wales
       category: Core Services
+    - name: backups01.server.wales
+      category: Core Services
 
   dateFormat: January 2, 2006 at 3:04 PM UTC
   shortDateFormat: 15:04 UTC — Jan 2

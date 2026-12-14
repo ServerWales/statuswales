@@ -2,6 +2,7 @@
 title: Git server maintenance
 date: 2026-12-17T19:00:00
 informational: true
+pin: true
 severity: notice
 affected:
   - git.server.wales
