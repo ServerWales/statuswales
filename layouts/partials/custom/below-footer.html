@@ -1,0 +1,45 @@
+<!-- server.wales background: nebulae + drifting starfield (z-index -1, behind cState content) -->
+<div class="sw-bg sw-nebula one" aria-hidden="true"></div>
+<div class="sw-bg sw-nebula two" aria-hidden="true"></div>
+<div class="sw-bg sw-nebula three" aria-hidden="true"></div>
+<canvas class="sw-bg" id="sw-sky" aria-hidden="true"></canvas>
+<script>
+(function () {
+  var c = document.getElementById('sw-sky'); if (!c || !c.getContext) return;
+  var x = c.getContext('2d');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var w, h, dpr, stars = [];
+  var tints = ['255,255,255', '255,255,255', '200,220,255', '233,213,255', '255,228,200'];
+
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr;
+    var n = Math.round(Math.min(400, (innerWidth * innerHeight) / 3500));
+    stars = [];
+    for (var i = 0; i < n; i++) {
+      var z = Math.random();
+      stars.push({ x: Math.random() * w, y: Math.random() * h, z: z,
+        r: (0.3 + z * z * 1.3) * dpr, a: 0.3 + z * 0.55,
+        tw: Math.random() * 6.283, ts: 0.01 + Math.random() * 0.03,
+        col: tints[(Math.random() * tints.length) | 0] });
+    }
+    if (reduce) draw();
+  }
+
+  function draw() {
+    x.clearRect(0, 0, w, h);
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      if (!reduce) { s.x -= (0.02 + s.z * 0.1) * dpr; if (s.x < -5) s.x = w + 5; s.tw += s.ts; }
+      var o = s.a * (0.7 + 0.3 * Math.sin(s.tw));
+      x.fillStyle = 'rgba(' + s.col + ',' + o + ')';
+      x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.283); x.fill();
+    }
+  }
+
+  function frame() { draw(); requestAnimationFrame(frame); }
+  addEventListener('resize', size);
+  size();
+  if (!reduce) frame();
+})();
+</script>
