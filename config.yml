@@ -1,4 +1,4 @@
-title: server.wales status
+title: ServerWales - Status
 buildFuture: true
 locale: en
 defaultContentLanguage: en
@@ -53,20 +53,19 @@ params:
   useLargeHeaderDesign: false
   incidentHistoryFormat: "yearly"
   disableIncidentHistory: false
-  disableDarkMode: true
+  disableDarkMode: false
   useLogo: false
   enableUptimeHistogram: true
   description: Current status of our services. Incidents and maintenance are posted here.
   disableComplexCalculations: false
   incidentPostsPerPage: 10
-  brand: "#04050d"
-  ok: "#34d399"
-  disrupted: "#fbbf24"
-  down: "#f87171"
-  notice: "#60a5fa"
+  brand: "#0a0c0f"
+  ok: "#008000"
+  disrupted: "#cc4400"
+  down: "#e60000"
+  notice: "#24478f"
   alwaysKeepBrandColor: true
   headerTextColor: white
-  enableCustomHTML: true
 
 theme: cstate
 preserveTaxonomyNames: true
