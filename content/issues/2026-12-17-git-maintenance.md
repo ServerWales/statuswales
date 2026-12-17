@@ -2,7 +2,6 @@
 title: Git server maintenance
 date: 2026-12-17T19:00:00
 informational: true
-pin: true
 severity: notice
 resolved: true
 resolvedWhen: 2026-12-17T19:00:00
