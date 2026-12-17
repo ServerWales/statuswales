@@ -4,7 +4,8 @@ date: 2026-12-17T19:00:00
 informational: true
 pin: true
 severity: notice
-resolvedWhen: 2026-12-18T13:00:00
+resolved: true
+resolvedWhen: 2026-12-17T19:00:00
 affected:
   - git.server.wales
 section: issue
