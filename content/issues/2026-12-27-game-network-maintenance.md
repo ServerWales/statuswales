@@ -1,0 +1,12 @@
+---
+title: Scheduled maintenance - game servers network maintenance
+date: 2026-12-27T13:00:00
+informational: true
+severity: notice
+affected:
+  - minecraft-ns.game.server.wales
+  - enshrouded.game.server.wales
+section: issue
+---
+*Scheduled* {{< track "2026-12-27T13:00:00" >}}
+Scheduled network maintenance on the game servers from 13:00 UTC to 14:00 UTC on Saturday 27 December. Expect small network interruptions and server reboots during the window; actual disruption is likely to be much shorter than one hour.
