@@ -22,4 +22,7 @@ affected:
   - backups01.server.wales
 section: issue
 ---
+*Started* {{< track "2026-12-18T12:00:00" >}}
+The maintenance window has now opened. All servers will be rebooted as part of essential updates. Expected downtime is around 15 minutes, despite the one hour window.
+
 Scheduled maintenance window from 12:00 UTC to 13:00 UTC on Friday 18 December. All servers will be rebooted as part of essential updates. Expected downtime is around 15 minutes, despite the one hour window.
