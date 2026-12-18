@@ -2,6 +2,7 @@
 title: Scheduled maintenance - game servers network maintenance
 date: 2026-12-27T13:00:00
 informational: true
+pin: true
 severity: notice
 affected:
   - minecraft-ns.game.server.wales
