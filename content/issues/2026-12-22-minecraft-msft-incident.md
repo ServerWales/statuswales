@@ -1,13 +1,17 @@
 ---
 title: Minecraft servers may be impacted by wider Microsoft service incident
 date: 2026-12-22T12:45:00
-resolved: false
+resolved: true
+resolvedWhen: 2026-12-22T17:07:00
 informational: true
 severity: disrupted
 affected:
   - minecraft-ns.game.server.wales
 section: issue
 ---
+*Resolved* {{< track "2026-12-22T17:07:00" >}}
+The wider Microsoft incident has been resolved and the Minecraft service is operating normally. Thanks for your patience.
+
 *Monitoring* {{< track "2026-12-22T16:38:00" >}}
 There are reports of the Minecraft service returning to normal, with connectivity and authentication working as expected again. We are continuing to monitor and will confirm once the wider Microsoft incident is fully resolved.
 
