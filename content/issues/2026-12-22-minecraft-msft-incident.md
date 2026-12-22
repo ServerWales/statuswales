@@ -3,7 +3,7 @@ title: Minecraft servers may be impacted by wider Microsoft service incident
 date: 2026-12-22T12:45:00
 resolved: false
 informational: true
-severity: notice
+severity: disrupted
 affected:
   - minecraft-ns.game.server.wales
 section: issue
