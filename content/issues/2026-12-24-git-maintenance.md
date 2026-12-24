@@ -2,15 +2,15 @@
 title: Scheduled maintenance - essential security updates (git.server.wales)
 date: 2026-12-24T19:00:00
 resolved: true
-resolvedWhen: 2026-12-24T19:00:00
+resolvedWhen: 2026-12-24T19:12:00
 informational: true
-pin: true
+pin: false
 severity: notice
 affected:
   - git.server.wales
 section: issue
 ---
-*Completed* {{< track "2026-12-24T19:00:00" >}}
+*Completed* {{< track "2026-12-24T19:12:00" >}}
 Maintenance is complete. The Git service is back online and operating normally.
 
 *Scheduled* {{< track "2026-12-24T19:00:00" >}}

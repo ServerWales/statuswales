@@ -10,4 +10,4 @@ affected:
 section: issue
 ---
 *Scheduled* {{< track "2026-12-27T13:00:00" >}}
-Scheduled network maintenance on the game servers from 13:00 UTC to 14:00 UTC on Saturday 27 December. Expect small network interruptions and server reboots during the window; actual disruption is likely to be much shorter than one hour.
+Scheduled network maintenance on the game servers from 13:00 UTC to 14:00 UTC on Sunday 27 December. Expect small network interruptions and server reboots during the window; actual disruption is likely to be much shorter than one hour.
