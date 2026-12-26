@@ -6,7 +6,7 @@ pin: true
 severity: notice
 affected:
   - minecraft-ns.game.server.wales
-  - enshrouded.game.server.wales
+  - astroneer.game.server.wales
 section: issue
 ---
 *Scheduled* {{< track "2026-12-27T13:00:00" >}}

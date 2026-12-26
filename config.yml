@@ -32,7 +32,7 @@ params:
       category: Web Application Servers
     - name: minecraft-ns.game.server.wales
       category: Game Servers
-    - name: enshrouded.game.server.wales
+    - name: astroneer.game.server.wales
       category: Game Servers
     - name: ycwmwl.cymru
       category: Nextcloud
