@@ -9,5 +9,8 @@ affected:
   - astroneer.game.server.wales
 section: issue
 ---
+*Started* {{< track "2026-12-27T13:00:00" >}}
+The maintenance window is now open. Network interruptions and server reboots are expected during the window; actual disruption is likely to be much shorter than one hour.
+
 *Scheduled* {{< track "2026-12-27T13:00:00" >}}
 Scheduled network maintenance on the game servers from 13:00 UTC to 14:00 UTC on Sunday 27 December. Expect small network interruptions and server reboots during the window; actual disruption is likely to be much shorter than one hour.
