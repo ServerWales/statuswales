@@ -59,11 +59,11 @@ params:
   description: Current status of our services. Incidents and maintenance are posted here.
   disableComplexCalculations: false
   incidentPostsPerPage: 10
-  brand: "#04050d"
-  ok: "#34d399"
-  disrupted: "#fbbf24"
-  down: "#f87171"
-  notice: "#60a5fa"
+  brand: "#050410"
+  ok: "#5bde9b"
+  disrupted: "#f8c153"
+  down: "#ff8482"
+  notice: "#78bff9"
   alwaysKeepBrandColor: true
   headerTextColor: white
   enableCustomHTML: true

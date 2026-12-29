@@ -1,0 +1,149 @@
+/* server.wales look for cState. Colours, fonts and the sky come from dist/sw.css.
+   cState prints some of its styles inside <body>, after this file, so those rules need "html body" in front to win. */
+
+/* --- Page --- */
+html { background: var(--sw-bg); }
+html body { display: flow-root; position: relative; min-height: 100vh; background: none; color: var(--sw-text); font: 400 var(--sw-text-m)/1.6 var(--sw-font-body); -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--sw-accent); color: var(--sw-on-accent); }
+h1, h2, h3, h4 { color: var(--sw-text); font-family: var(--sw-font-display); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+h1 { font-size: var(--sw-text-2xl); }
+h2 { font-size: var(--sw-text-xl); }
+h3 { font-size: var(--sw-text-m); letter-spacing: -.005em; line-height: 1.35; }
+a { border-bottom: 0; color: var(--sw-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover, a:active { color: var(--sw-accent-hover); opacity: 1; }
+a.no-underline { text-decoration: none; }
+a.no-underline:hover { text-decoration: underline; }
+hr { border-bottom-color: var(--sw-line); }
+em { font-style: normal; }
+.bold { color: var(--sw-text); }
+.hinted, .faded { color: var(--sw-muted); }
+.contain, .contain--more { max-width: 54rem; padding: var(--sw-space-4) 1.25rem; overflow-wrap: anywhere; }
+.contain.center:not(.contain--more) { text-align: left; }
+
+/* --- Sky --- */
+/* On the home page the ground starts just below the overall status. Keep 12rem in step with the summary's height. */
+.status-sky.sw-horizon { --r: 300vw; --rise: 8vw; position: absolute; inset: 0 0 auto; z-index: -1; height: calc(12rem + var(--rise)); pointer-events: none; }
+.status-sky .sw-horizon__body { padding: 0; }
+@media (min-width: 113rem) { .status-sky.sw-horizon { --r: 500vw; --rise: 9rem; } }
+@media (max-width: 40rem) { .status-sky.sw-horizon { height: calc(16.5rem + var(--rise)); } }
+/* Other pages: just stars and clouds, fading out, so no text crosses the horizon */
+:is(.single, .list) .status-sky.sw-horizon { --rise: -40vw; height: 24rem; -webkit-mask: linear-gradient(#000 30%, transparent); mask: linear-gradient(#000 30%, transparent); }
+.status-notice .status-sky { --sw-rim-a: var(--sw-notice); --sw-rim-mid: var(--sw-notice); --sw-rim-b: var(--sw-notice); --sw-accent: var(--sw-notice); }
+.status-disrupted .status-sky { --sw-rim-a: var(--sw-warn); --sw-rim-mid: var(--sw-warn); --sw-rim-b: var(--sw-warn); --sw-accent: var(--sw-warn); }
+.status-down .status-sky { --sw-rim-a: var(--sw-down); --sw-rim-mid: var(--sw-down); --sw-rim-b: var(--sw-down); --sw-accent: var(--sw-down); }
+
+/* --- Header --- */
+html body .header { padding: 0; background: none; box-shadow: none; }
+.header .contain { margin-block: 0; padding-block: 1.1rem; }
+.header a.header__logo { display: inline-flex; align-items: center; gap: .6rem; font-variant: normal; text-decoration: none; }
+.header a.header__logo::before { content: ""; width: 2.1rem; height: 1.7rem; flex: none; background: url("../img/symbol.svg") center / contain no-repeat; }
+.header a.header__logo h1 { margin: 0; font-size: var(--sw-text-l); line-height: 1; }
+
+/* --- Overall status --- */
+html body[class] .summary { --now: var(--sw-ok); --shape: circle(50%); z-index: 10; padding: var(--sw-space-4) 0 min(8vw, 9rem); border-radius: 0; background: none; box-shadow: none; color: var(--sw-text); }
+html body[class].status-notice .summary { --now: var(--sw-notice); --shape: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+html body[class].status-disrupted .summary { --now: var(--sw-warn); --shape: polygon(50% 4%, 100% 96%, 0 96%); }
+html body[class].status-down .summary { --now: var(--sw-down); --shape: inset(6%); }
+html body .summary-flex { gap: var(--sw-space-4); }
+@media (max-width: 40rem) { html body .summary-flex { flex-wrap: wrap; } }
+html body .status-text strong { display: flex; align-items: baseline; gap: .4em; font: 700 clamp(1.9rem, 1.4rem + 2.4vw, 3rem)/1.05 var(--sw-font-display); letter-spacing: -.03em; }
+html body .status-text strong::before { content: ""; width: .55em; height: .55em; flex: none; background: var(--now); clip-path: var(--shape); }
+html body .summary__date { margin-top: var(--sw-space-2); color: var(--sw-muted); font-size: var(--sw-text-m); font-weight: 400; }
+.summary__date:hover { opacity: 1; text-decoration: underline; text-underline-offset: .2em; }
+.summary__date:hover:after { content: none; }
+
+/* --- Subscribe --- */
+html body .subscribe-button, html body .btn { min-height: 2.75rem; padding: .5rem 1.15rem; border: 1px solid var(--sw-line-strong); border-radius: var(--sw-radius-control); background: var(--sw-bg); color: var(--sw-text); font: 600 var(--sw-text-m)/1.2 var(--sw-font-body); }
+html body .subscribe-button:hover { border-color: var(--sw-text); background: var(--sw-surface-2); }
+html body .btn { display: inline-flex; align-items: center; text-decoration: none; }
+html body .btn--primary { border-color: var(--sw-accent); background: var(--sw-accent); color: var(--sw-on-accent); }
+html body .btn--primary:hover { border-color: var(--sw-accent-hover); background: var(--sw-accent-hover); }
+html body .subscribe-dropdown, html body .subscribe-modal { border: 1px solid var(--sw-line); border-radius: var(--sw-radius-panel); background: var(--sw-surface); box-shadow: var(--sw-shadow); }
+html body .subscribe-dropdown a { text-decoration: none; }
+html body .subscribe-dropdown li { border-radius: var(--sw-radius-control); color: var(--sw-text); font-size: var(--sw-text-m); }
+html body .subscribe-dropdown li:hover { background: var(--sw-surface-2); }
+html body .subscribe-dropdown__icon { fill: var(--sw-accent); }
+html body .subscribe-modal { width: min(100% - 2rem, 32rem); }
+html body .subscribe-modal__title { color: var(--sw-text); font: 700 var(--sw-text-xl)/1.15 var(--sw-font-display); }
+html body .subscribe-modal__content, html body .subscribe-modal__close { color: var(--sw-muted); }
+html body .subscribe-modal__close:hover { background: var(--sw-surface-2); }
+html body #modal-overlay { background: oklch(.1 .03 285 / .7); }
+@media (max-width: 40rem) { html body .subscribe-dropdown { right: auto; left: 0; } }
+
+/* --- Active incidents --- */
+html body[class] div.announcement-box { --now: var(--sw-notice); margin-bottom: var(--sw-space-5); border: 0; border-left: 4px solid var(--now); background: color-mix(in oklab, var(--now) 11%, var(--sw-bg)); }
+html body[class].status-disrupted div.announcement-box { --now: var(--sw-warn); }
+html body[class].status-down div.announcement-box { --now: var(--sw-down); }
+html body div.announcement-box .padding { padding: var(--sw-space-4) var(--sw-space-5); }
+html body[class] hr.announcement-box { margin: 0; border: 0; border-bottom: 1px solid var(--sw-line); }
+html body[class] div.announcement-box > hr.announcement-box:last-child { display: none; }
+
+/* --- Services --- */
+.category__head { display: flex; align-items: center; gap: .35rem; margin-top: var(--sw-space-5); padding: var(--sw-space-2) 0; font: 700 var(--sw-text-l)/1.3 var(--sw-font-display); letter-spacing: -.01em; }
+.category__head:hover, .category__head:active { background: none; color: var(--sw-accent); }
+.category__head .hide-without-js svg { margin: 0; display: block; }
+.category__head .category-status { margin-left: auto; font-family: var(--sw-font-body); }
+.category--open .category-status { display: none; }
+.components { overflow: hidden; border: 1px solid var(--sw-line); border-radius: var(--sw-radius-panel); background: var(--sw-surface); }
+.component { padding: var(--sw-space-4) 1.25rem; border-bottom: 1px solid var(--sw-line); color: var(--sw-text); }
+.component:last-of-type { border-bottom: 0; }
+.component > a { color: var(--sw-text); font-weight: 600; }
+.component-status, .category-status { float: right; display: inline-flex; align-items: center; gap: .45rem; color: var(--now); font-size: var(--sw-text-m); font-weight: 600; letter-spacing: 0; }
+.component-status::before, .category-status:not(:empty)::before { content: ""; width: .7em; height: .7em; flex: none; background: currentColor; clip-path: var(--shape); }
+:is(.component, .category__head)[data-status="ok"] { --now: var(--sw-ok); --shape: circle(50%); }
+:is(.component, .category__head)[data-status="notice"] { --now: var(--sw-notice); --shape: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+:is(.component, .category__head)[data-status="disrupted"] { --now: var(--sw-warn); --shape: polygon(50% 4%, 100% 96%, 0 96%); }
+:is(.component, .category__head)[data-status="down"] { --now: var(--sw-down); --shape: inset(6%); }
+.component[data-status] .component-status, .category__head[data-status] .category-status { color: var(--now); }
+
+/* --- Uptime bars. cState sets their colours from config.yml. --- */
+html body .histogram-container { clear: both; margin-top: var(--sw-space-3); }
+html body .histogram { height: 1.75rem; color: var(--sw-muted); font-size: var(--sw-text-s); }
+html body .histogram-bar { height: 1.75rem; margin: 0 1px; }
+html body .histogram-bar[data-label$="Operational"] { opacity: .55; }
+html body .histogram-bar:hover { opacity: 1; }
+html body .histogram-bar::after { background: var(--sw-text); color: var(--sw-bg); font-family: var(--sw-font-body); font-weight: 600; }
+.components:has(.histogram-bar:hover) { overflow: visible; }
+
+/* --- Incident lists --- */
+.contain--more > h2.center { margin: 0; text-align: left; }
+.contain--more > h2 + hr { display: none; }
+#incidents { padding-top: 0; }
+.archive__head { padding: var(--sw-space-3) 0; border-bottom: 1px solid var(--sw-line); background: none; text-align: left; }
+.archive__head a { color: var(--sw-muted); }
+a.issue.no-underline { padding: var(--sw-space-4) 0; border-bottom: 1px solid var(--sw-line); border-radius: 0; color: var(--sw-text); }
+a.issue.no-underline:hover, a.issue.no-underline:active { background: none; color: var(--sw-text); }
+a.issue.no-underline:hover { text-decoration: none; }
+.issue:hover h3 { color: var(--sw-accent); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.date { margin-top: 0; color: var(--sw-muted); font-size: var(--sw-text-s); font-variant: normal; }
+@media (min-width: 640px) { .issue .date { margin-left: var(--sw-space-5); } }
+.tag { padding: .15rem .7rem; border: 1px solid var(--sw-line-strong); border-radius: 99px; background: none; color: var(--sw-text); font-size: var(--sw-text-s); }
+.tag:hover, .tag:active { border-color: var(--sw-text); background: var(--sw-surface-2); color: var(--sw-text); }
+button.tag { border-radius: var(--sw-radius-control); font: 600 var(--sw-text-s)/1.2 var(--sw-font-body); }
+.tabs { border-bottom-color: var(--sw-line); }
+.tab--current { border-color: transparent; border-bottom: 3px solid var(--sw-accent); color: var(--sw-text); }
+.tab--other { color: var(--sw-muted); }
+.tab--other:hover { color: var(--sw-text); }
+.tooltip:hover .tooltip__text, .tooltip:active .tooltip__text { border: 1px solid var(--sw-line); border-radius: var(--sw-radius-control); background: var(--sw-surface); color: var(--sw-text); box-shadow: var(--sw-shadow); }
+
+/* --- Incident text --- */
+.article p, .announcement-box p, .footer p, .list header p { margin-block: var(--sw-space-3); }
+.announcement-box p:first-child { margin-top: 0; }
+.announcement-box p:empty { display: none; }
+.subscribe-modal__actions p { margin-top: var(--sw-space-3); color: var(--sw-muted); font-size: var(--sw-text-s); }
+.article h1 { margin-bottom: var(--sw-space-2); }
+.markdown > * + * { margin-top: var(--sw-space-4); }
+.markdown em { color: var(--sw-accent); font-weight: 700; }
+code { padding: .1em .35em; border-radius: 3px; background: var(--sw-surface-2); font-family: var(--sw-font-code); font-size: .94em; }
+pre { overflow-x: auto; padding: var(--sw-space-4); border: 1px solid var(--sw-line); border-radius: var(--sw-radius-control); background: var(--sw-surface); overflow-wrap: normal; }
+pre code { padding: 0; background: none; font-size: inherit; }
+blockquote { margin-inline: 0; padding-left: var(--sw-space-5); border-left: 3px solid var(--sw-line-strong); }
+table { display: block; overflow-x: auto; border-collapse: collapse; }
+th, td { padding: .6rem var(--sw-space-5) .6rem 0; border-bottom: 1px solid var(--sw-line); text-align: left; }
+
+/* --- Footer --- */
+html body .footer { margin-top: var(--sw-space-5); padding: 0; border-top: 1px solid var(--sw-line); background: none; color: var(--sw-muted); font-size: var(--sw-text-s); }
+.footer a { color: var(--sw-muted); }
+.footer a:hover { color: var(--sw-text); }
+.footer__copyright { font-variant: normal; font-size: inherit; }
+.footer small { font-size: inherit; }
