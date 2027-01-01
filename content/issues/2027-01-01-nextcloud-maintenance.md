@@ -10,7 +10,7 @@ affected:
 section: issue
 ---
 *Started* {{< track "2027-01-01T12:00:20" >}}
-Maintenance has begun. Work on the database server supporting ycwmwl.cymru (Nextcloud) is underway now; the service may be briefly unavailable.
+Maintenance has begun. Work on the database server supporting ycwmwl.cymru (Nextcloud) is underway now, and ycwmwl.cymru is unavailable for the duration of the window (12:00 UTC to 15:00 UTC).
 
 *Scheduled* {{< track "2027-01-01T12:00:00" >}}
 Maintenance is scheduled on the database server supporting ycwmwl.cymru (Nextcloud) from 12:00 UTC to 15:00 UTC on Friday 1 January.
