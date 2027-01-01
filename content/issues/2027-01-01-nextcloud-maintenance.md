@@ -1,13 +1,17 @@
 ---
 title: Scheduled maintenance - database server maintenance (ycwmwl.cymru)
 date: 2027-01-01T12:00:00
-resolved: false
+resolved: true
+resolvedWhen: 2027-01-01T13:20:15
 informational: true
 severity: notice
 affected:
   - ycwmwl.cymru
 section: issue
 ---
+*Completed* {{< track "2027-01-01T13:20:15" >}}
+Maintenance is complete. ycwmwl.cymru is back online and operating normally; sync clients will reconnect and catch up on changes automatically.
+
 *Started* {{< track "2027-01-01T12:00:20" >}}
 Maintenance has begun. Work on the database server supporting ycwmwl.cymru (Nextcloud) is underway now, and ycwmwl.cymru is unavailable for the duration of the window (12:00 UTC to 15:00 UTC).
 
