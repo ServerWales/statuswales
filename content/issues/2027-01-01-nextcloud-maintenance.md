@@ -3,7 +3,6 @@ title: Scheduled maintenance - database server maintenance (ycwmwl.cymru)
 date: 2027-01-01T12:00:00
 resolved: false
 informational: true
-pin: true
 severity: notice
 affected:
   - ycwmwl.cymru
