@@ -30,6 +30,8 @@ params:
       category: Web Application Servers
     - name: w-n-app07
       category: Web Application Servers
+    - name: w-n-app08
+      category: Web Application Servers
     - name: minecraft-ns.game.server.wales
       category: Game Servers
     - name: astroneer.game.server.wales
